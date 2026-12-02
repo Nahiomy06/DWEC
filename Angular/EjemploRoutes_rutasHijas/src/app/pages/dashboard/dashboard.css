@@ -1,0 +1,32 @@
+.dashboard {
+    min-height: 100vh;
+}
+
+.dashboard-content {
+    min-width: 0; /* evita desbordes con tablas o imágenes anchas */
+}
+
+/* Enlaces */
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #495057;
+    font-size: 0.95rem;
+}
+
+.nav-link:hover {
+    background-color: #e9ecef;
+    color: #212529;
+}
+
+/* El estado activo lo pinta .nav-pills de Bootstrap (.nav-link.active) */
+
+/* Escritorio: sidebar a la izquierda, ~20% con límites */
+@media (min-width: 992px) {
+    .dashboard-sidebar {
+        flex: 0 0 20%;
+        min-width: 220px;
+        max-width: 260px;
+    }
+}

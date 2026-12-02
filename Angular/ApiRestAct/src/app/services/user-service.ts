@@ -1,13 +1,12 @@
-import { Service } from '@angular/core';
+import { Service, signal } from '@angular/core';
 import { IUser } from '../interfaces/iuser';
 
 @Service()
 export class UserService {
-  private arrUsers: IUser[];
+  private arrUsers = signal<IUser[]>([]);
   private url: string = 'https://peticiones.online/api/users';
 
   constructor() {
-    this.arrUsers = [];
     this.connectProductos();
   }
 
@@ -15,10 +14,9 @@ export class UserService {
     fetch(this.url)
       .then((response) => response.json())
       .then((datos) => {
-        datos.results.forEach((element: any) => {
-          let user: IUser = element as IUser;
-          this.arrUsers.push(user);
-        });
+        const users = (datos.results ?? []).map((element: any) => element as IUser);
+        this.arrUsers.set(users);
+        console.log('Users loaded:', this.arrUsers());
       });
 
     console.log(this.arrUsers);
@@ -26,16 +24,13 @@ export class UserService {
   }
 
   getAllUsers(): IUser[] {
-    return this.arrUsers;
+    return this.arrUsers();
   }
 
-  deleteUser(miUser: IUser) {
-    const index = this.arrUsers.findIndex(
-      (user) => (miUser.id && user.id === miUser.id) || (miUser._id && user._id === miUser._id),
-    );
-
-    if (index !== -1) {
-      this.arrUsers.splice(index, 1);
+  deleteUserBy_Id(_id?: string) {
+    if (!_id) {
+      return;
     }
+    this.arrUsers.update((list) => list.filter((user) => user._id !== _id));
   }
 }

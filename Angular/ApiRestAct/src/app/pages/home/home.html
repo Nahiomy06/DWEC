@@ -1,9 +1,9 @@
-<section class="container">
+<section class="container mt-1">
+    <h2>Nuestros usuarios</h2>
     <hr>
     <div>
-        <button class="btn btn-secondary w-100 fs-4 my-4" type="button" (click)="actualizarLista()">Actualizar vista</button>
         <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
-            @for (user of arrUsers; track user.id) {
+            @for (user of miServicio.getAllUsers(); track user.id) {
             <article class="col">
                 <app-user-card [miUser]="user" class="d-block h-100"></app-user-card>
             </article>
@@ -13,5 +13,7 @@
             </div>
             }
         </div>
+        <p class="text-muted small">Usuarios cargados: {{ miServicio.getAllUsers().length }}</p>
+
     </div>
 </section>

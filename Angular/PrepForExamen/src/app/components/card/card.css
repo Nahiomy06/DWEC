@@ -1,0 +1,9 @@
+.retro-hover {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+.retro-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.6rem 1.2rem rgba(43, 33, 24, 0.1) !important;
+}

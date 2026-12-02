@@ -1,7 +1,9 @@
+import { Router } from '@angular/router';
 import { Component, inject, Input } from '@angular/core';
 import { IUser } from '../../interfaces/iuser';
 import { UserService } from '../../services/user-service';
 import { RouterLink } from '@angular/router';
+import { routes } from '../../app.routes';
 
 @Component({
   imports: [RouterLink],
@@ -12,14 +14,13 @@ import { RouterLink } from '@angular/router';
 export class UserCard {
   @Input() miUser!: IUser;
   private userService = inject(UserService);
+  private router = inject(Router);
 
-  viewUser(arg0: IUser) {
-    throw new Error('Method not implemented.');
-  }
   ActualizarUser(arg0: IUser) {
     throw new Error('Method not implemented.');
   }
+
   deleteUser(miUser: IUser) {
-    this.userService.deleteUser(miUser);
+    this.userService.deleteUserBy_Id(miUser._id);
   }
 }

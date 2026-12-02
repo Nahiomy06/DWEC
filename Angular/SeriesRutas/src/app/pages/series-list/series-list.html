@@ -1,0 +1,7 @@
+<div class="row">
+    @for (serie of seriesServices.getAllSeries(); track serie.id) {
+    <article class="col-12 col-md-6 col-sm-3">
+        <app-card [miSerie]="serie"></app-card>
+    </article>
+    }
+</div>

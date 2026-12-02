@@ -1,0 +1,16 @@
+<div class="d-flex flex-column min-vh-100">
+  <app-navbar></app-navbar>
+
+  <div class="container-fluid flex-grow-1 py-4">
+    <div class="row g-4">
+      <aside class="col-12 col-lg-3 col-xl-2">
+        <app-sidebar></app-sidebar>
+      </aside>
+      <main class="col-12 col-lg-9 col-xl-10">
+        <router-outlet></router-outlet>
+      </main>
+    </div>
+  </div>
+
+  <app-footer></app-footer>
+</div>

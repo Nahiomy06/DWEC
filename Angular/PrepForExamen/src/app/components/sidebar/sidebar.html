@@ -1,0 +1,56 @@
+<div class="card shadow-sm p-3 sticky-lg-top" style="top: 5rem;">
+    <div class="d-flex align-items-center justify-content-between pb-3 mb-3 border-bottom" style="border-color: var(--line) !important;">
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-copper rounded-circle p-2"><i class="bi bi-sliders"></i></span>
+            <div>
+                <div class="fw-bold small">Workspace</div>
+                <div class="text-muted-warm" style="font-size: 0.75rem;">Panel Angular 22</div>
+            </div>
+        </div>
+        <button class="btn btn-sm btn-outline-secondary d-lg-none" type="button" (click)="collapsed = !collapsed">
+            <i class="bi" [class.bi-chevron-down]="collapsed" [class.bi-chevron-up]="!collapsed"></i>
+        </button>
+    </div>
+
+    <div [class.d-none]="collapsed" [class.d-lg-block]="true">
+        <div class="text-muted-warm fw-semibold mb-2 px-2" style="font-size: 0.7rem; letter-spacing: 0.08em;">GENERAL</div>
+        <ul class="nav nav-pills flex-column gap-1 mb-3">
+            <li class="nav-item">
+                <a class="nav-link d-flex align-items-center justify-content-between" routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+                    <span><i class="bi bi-speedometer2 me-2"></i>Dashboard</span>
+                    <span class="badge bg-cornflower rounded-pill">6</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="text-muted-warm fw-semibold mb-2 px-2" style="font-size: 0.7rem; letter-spacing: 0.08em;">COMPONENTES</div>
+        <ul class="nav nav-pills flex-column gap-1 mb-3">
+            <li class="nav-item">
+                <a class="nav-link d-flex align-items-center justify-content-between" routerLink="/components/cards" routerLinkActive="active">
+                    <span><i class="bi bi-grid me-2"></i>Tarjetas</span>
+                    <span class="badge bg-dandelion rounded-pill">4</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link d-flex align-items-center justify-content-between" routerLink="/components/list-view" routerLinkActive="active">
+                    <span><i class="bi bi-list-ul me-2"></i>Listado</span>
+                    <span class="badge bg-dandelion rounded-pill">5</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="text-muted-warm fw-semibold mb-2 px-2" style="font-size: 0.7rem; letter-spacing: 0.08em;">FORMULARIOS</div>
+        <ul class="nav nav-pills flex-column gap-1">
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/forms/reactive-form" routerLinkActive="active">
+                    <i class="bi bi-check2-square me-2"></i>Reactive Form
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" routerLink="/forms/template-form" routerLinkActive="active">
+                    <i class="bi bi-card-text me-2"></i>Template Form
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>

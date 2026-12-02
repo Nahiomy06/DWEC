@@ -21,8 +21,4 @@ export class Home {
   ngOnInit(): void {
     this.arrUsers = this.miServicio.getAllUsers();
   }
-
-  actualizarLista() {
-    this.arrUsers = this.miServicio.getAllUsers();
-  }
 }

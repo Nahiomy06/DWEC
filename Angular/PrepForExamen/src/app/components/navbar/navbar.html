@@ -1,0 +1,37 @@
+<nav class="navbar navbar-expand-lg border-bottom sticky-top" style="background: var(--surface); border-color: var(--line) !important;">
+    <div class="container-fluid px-3 px-lg-4">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" routerLink="/home">
+            <span class="badge bg-red rounded-2 p-2"><i class="bi bi-vinyl-fill"></i></span>
+            <span>RetroPulse</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav nav-pills me-auto gap-1 ms-lg-3 my-2 my-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/components/cards" routerLinkActive="active">Tarjetas</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/components/list-view" routerLinkActive="active">Listado</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/forms/reactive-form" routerLinkActive="active">Reactive Form</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" routerLink="/forms/template-form" routerLinkActive="active">Template Form</a>
+                </li>
+            </ul>
+
+            <div class="d-flex gap-2">
+                <a routerLink="/no-existe" class="btn btn-sm btn-outline-secondary">404</a>
+                <a routerLink="/forms/reactive-form" class="btn btn-sm btn-red">+ Nuevo</a>
+            </div>
+        </div>
+    </div>
+</nav>

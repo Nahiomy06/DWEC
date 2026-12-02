@@ -1,0 +1,24 @@
+<div class="dashboard d-flex flex-column flex-lg-row">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar bg-light border-end p-3">
+        <h6 class="text-uppercase text-muted small mb-3">Dashboard</h6>
+
+        <nav class="nav nav-pills flex-lg-column gap-1">
+            
+            <a class="nav-link" [routerLink]="'/dashboard/servicio-profesional'" [routerLinkActive]="'active'" [routerLinkActiveOptions]="{ exact: true }"]>
+                <i class="bi bi-briefcase"></i> Servicios
+            </a>
+
+            <a class="nav-link" [routerLink]="'/dashboard/contacto'" [routerLinkActive]="'active'">
+                <i class="bi bi-briefcase"></i> Contactos
+            </a>
+        </nav>
+    </aside>
+
+    <!-- CONTENIDO -->
+    <section class="dashboard-content flex-grow-1 p-4">
+        <router-outlet/>
+    </section>
+
+</div>

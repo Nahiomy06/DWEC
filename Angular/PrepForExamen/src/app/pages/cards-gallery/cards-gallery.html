@@ -1,0 +1,19 @@
+<h2 class="fw-bold mb-1">Tarjetas</h2>
+<p class="text-muted-warm mb-4">Un mismo componente adaptado a distintos contenidos.</p>
+
+<div class="row g-4">
+    @for (c of cards; track c.title) {
+    <div class="col-12 col-md-6 col-xl-3">
+        <app-card
+            [title]="c.title"
+            [description]="c.description"
+            [image]="c.image"
+            [badge]="c.badge"
+            [badgeClass]="c.badgeClass"
+            [meta]="c.meta"
+            actionLink="/components/list-view"
+        >
+        </app-card>
+    </div>
+    }
+</div>

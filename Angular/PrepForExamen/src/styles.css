@@ -1,0 +1,81 @@
+:root {
+    --red: #c03a22;
+    --copper: #d58a4b;
+    --dandelion: #f0be57;
+    --cornflower: #82aac7;
+    --cream: #f8efd5;
+    --surface: #fffdf7;
+    --ink: #2b2118;
+    --muted: #6e5f50;
+    --line: #e5d8b8;
+}
+
+body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family:
+        system-ui,
+        -apple-system,
+        sans-serif;
+}
+
+.card,
+.list-group-item {
+    background-color: var(--surface);
+    border-color: var(--line);
+}
+
+.btn-red {
+    background-color: var(--red);
+    border-color: var(--red);
+    color: #fff;
+}
+.btn-red:hover {
+    background-color: #9f2e1a;
+    border-color: #9f2e1a;
+    color: #fff;
+}
+
+.btn-copper {
+    background-color: var(--copper);
+    border-color: var(--copper);
+    color: #fff;
+}
+.btn-copper:hover {
+    background-color: #ba7337;
+    border-color: #ba7337;
+    color: #fff;
+}
+
+.bg-dandelion {
+    background-color: var(--dandelion);
+    color: var(--ink);
+}
+.bg-cornflower {
+    background-color: var(--cornflower);
+    color: #fff;
+}
+.bg-copper {
+    background-color: var(--copper);
+    color: #fff;
+}
+.bg-red {
+    background-color: var(--red);
+    color: #fff;
+}
+.text-muted-warm {
+    color: var(--muted);
+}
+
+.nav-pills .nav-link {
+    color: var(--ink);
+    border-radius: 0.5rem;
+}
+.nav-pills .nav-link:hover {
+    background-color: rgba(213, 138, 75, 0.15);
+}
+.nav-pills .nav-link.active {
+    background-color: var(--dandelion);
+    color: var(--ink);
+    font-weight: 600;
+}

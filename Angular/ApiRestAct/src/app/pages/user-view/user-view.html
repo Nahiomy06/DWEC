@@ -1,1 +1,25 @@
-<p>user-view works!</p>
+<section class="container-fluid mt-5">
+    <div class="mb-4 pb-2 border-bottom d-flex justify-content-between align-items-center">
+        <span class="text-uppercase small text-muted fw-semibold">Detalle de usuario</span>
+        <span class="badge bg-light text-dark border">ID: {{ miUser.id || miUser._id }}</span>
+    </div>
+    <div class="row align-items-center">
+        <div class="col-md-6 text-center pe-md-5">
+            <img [src]="miUser.image" [alt]="miUser.first_name" class="img-fluid rounded-circle border">
+        </div>
+
+        <div class="col-md-6 border-start border-dark ps-md-5 py-3">
+            <h2 class="fw-normal mb-3">{{ miUser.first_name }}</h2>
+            <h2 class="fw-normal mb-4">{{ miUser.last_name }}</h2>
+            
+            <p class="mb-3 fs-5"><strong>Nombre Usuario:</strong> {{ miUser.username }}</p>
+            <p class="mb-5 fs-5"><strong>Email:</strong> {{ miUser.email }}</p>
+            
+            <div class="btn-group" role="group">
+                <button class="btn btn-outline-secondary text-dark px-4 py-2" (click)="deleteUser(miUser)">Eliminar</button>
+                <button class="btn btn-outline-secondary text-dark px-4 py-2" (click)="ActualizarUser(miUser)">Actualizar</button>
+                <button class="btn btn-outline-secondary text-dark px-4 py-2" [routerLink]="['/home']">Volver a listado</button>
+            </div>
+        </div>
+    </div>
+</section>

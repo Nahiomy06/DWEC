@@ -7,9 +7,9 @@ import { UserForm } from './pages/user-form/user-form';
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'home' },
   { path: 'home', component: Home },
-  { path: 'usre/:id', component: UserView },
+  { path: 'usuarioview/:id', component: UserView },
   { path: 'newuser', component: UserForm },
-  { path: 'upsateuser/:id', component: UserForm },
+  { path: 'update-user/:id', component: UserForm },
 
   { path: '**', component: Page404 },
 ];
