@@ -32,11 +32,9 @@ export class UserView {
     });
   }
 
-  ActualizarUser(arg0: IUser) {
-    throw new Error('Method not implemented.');
-  }
-
   deleteUser(miUser: IUser) {
     this.userService.deleteUserBy_Id(miUser._id);
+    alert('Se ha eliminado el usuario');
+    this.router.navigate(['/home']);
   }
 }

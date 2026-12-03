@@ -15,10 +15,10 @@
             <p class="mb-3 fs-5"><strong>Nombre Usuario:</strong> {{ miUser.username }}</p>
             <p class="mb-5 fs-5"><strong>Email:</strong> {{ miUser.email }}</p>
             
-            <div class="btn-group" role="group">
-                <button class="btn btn-outline-secondary text-dark px-4 py-2" (click)="deleteUser(miUser)">Eliminar</button>
-                <button class="btn btn-outline-secondary text-dark px-4 py-2" (click)="ActualizarUser(miUser)">Actualizar</button>
-                <button class="btn btn-outline-secondary text-dark px-4 py-2" [routerLink]="['/home']">Volver a listado</button>
+            <div>
+                <button class="btn btn-danger btn-sm flex-fill text-nowrap px-4 py-2 mx-2" (click)="deleteUser(miUser)">Eliminar</button>
+                <button class="btn btn-success btn-sm flex-fill text-nowrap px-4 py-2 mx-2" [routerLink]="['/updateuser', miUser._id]">Actualizar</button>
+                <button class="btn btn-secondary btn-sm flex-fill text-nowrap px-4 py-2 mx-2" [routerLink]="['/home']">Volver a listado</button>
             </div>
         </div>
     </div>

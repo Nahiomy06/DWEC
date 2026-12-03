@@ -1,7 +1,7 @@
 <section class="container my-4">
-    <h2> {{ isUpdate ? 'Actualizar usuario' : 'Nuevo usuario' }}</h2>
+    <h2> {{ isNew ? ' Nuevo usuario' : ' Actualizar usuario' }}</h2>
     <hr>
-    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+    <form [formGroup]="userForm" (ngSubmit)="getDataForm()">
         <div class="mb-3">
             <label for="first_name" class="form-label">Nombre del usuario:</label>
             <input
@@ -47,7 +47,7 @@
         </div>
 
         <button type="submit" class="btn btn-primary me-2">
-            {{ isUpdate ? 'Actualizar' : 'Guardar' }}
+            {{ isNew ? 'Guardar' : 'Actualizar' }}
         </button>
     </form>
     

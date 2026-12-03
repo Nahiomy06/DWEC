@@ -5,8 +5,10 @@ import { IUser } from '../interfaces/iuser';
 export class UserService {
   private arrUsers = signal<IUser[]>([]);
   private url: string = 'https://peticiones.online/api/users';
+  private id: number;
 
   constructor() {
+    this.id = 23;
     this.connectProductos();
   }
 
@@ -32,5 +34,28 @@ export class UserService {
       return;
     }
     this.arrUsers.update((list) => list.filter((user) => user._id !== _id));
+  }
+
+  insertUser(user: IUser): void {
+    if (!this.arrUsers().includes(user) && user != null) {
+      user.id = this.id;
+      user._id = crypto.randomUUID();
+      this.arrUsers.update((list) => [...list, user]);
+      this.id++;
+    }
+  }
+
+  updateUser(user: IUser): void {
+    let i = this.arrUsers().findIndex((usuario) => usuario.id == user.id);
+    if (i === -1) {
+      return;
+    }
+    user._id = this.arrUsers()[i]._id;
+
+    this.arrUsers.update((list) => [...list.filter((us) => us._id !== user._id), user]);
+  }
+
+  getUserById(_id: string): IUser | undefined {
+    return this.arrUsers().find((us) => us._id === _id);
   }
 }
