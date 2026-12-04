@@ -21,10 +21,24 @@ export class UserForm {
   constructor() {
     this.isNew = true;
     this.userForm = new FormGroup({
-      first_name: new FormControl(null, [Validators.required]),
-      last_name: new FormControl(null, [Validators.required]),
-      email: new FormControl(null, [Validators.required]),
-      image: new FormControl(null, [Validators.required]),
+      first_name: new FormControl(null, [
+        Validators.required,
+        Validators.minLength(3),
+        Validators.maxLength(50),
+      ]),
+      last_name: new FormControl(null, [
+        Validators.required,
+        Validators.minLength(3),
+        Validators.maxLength(50),
+      ]),
+      email: new FormControl(null, [
+        Validators.required,
+        Validators.pattern(/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/),
+      ]),
+      image: new FormControl(null, [
+        Validators.required,
+        Validators.pattern(/\.(jpe?g|png|gif|webp|bmp|svg|avif)([?#].*)?$/i),
+      ]),
     });
   }
 
@@ -60,5 +74,12 @@ export class UserForm {
         }
       }
     });
+  }
+
+  checkControl(FormControlName: string, Validator: string): boolean | undefined {
+    return (
+      this.userForm.get(FormControlName)?.hasError(Validator) &&
+      this.userForm.get(FormControlName)?.touched
+    );
   }
 }

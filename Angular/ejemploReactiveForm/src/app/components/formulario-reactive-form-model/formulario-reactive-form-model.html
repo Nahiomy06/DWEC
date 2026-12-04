@@ -12,7 +12,7 @@
         @if(checkControl('nombre', 'required')){
         <p class="error">Campo requerido</p>
         }
-        @if(checkControl('nombre', 'minlength')){
+        @if(checkControl('nombre', 'pattern')){
         <p class="error">El nombre debe de tener al menos 3 caracteres</p>
         }
 

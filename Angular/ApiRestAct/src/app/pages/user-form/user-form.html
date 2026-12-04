@@ -11,6 +11,15 @@
                 class="form-control"
                 placeholder="Introduzca el nombre del usuario"
             >
+            @if(checkControl('first_name', 'required')){
+            <p class="error">Campo requerido</p>
+            }
+            @if(checkControl('first_name', 'minlength')){
+            <p class="error">El nombre debe de tener al menos 3 caracteres</p>
+            }
+            @if(checkControl('first_name', 'maxlength')){
+            <p class="error">El nombre debe de tener menos de 50 caracteres</p>
+            }
         </div>
 
         <div class="mb-3">
@@ -22,6 +31,15 @@
                 class="form-control"
                 placeholder="Introduzca el apellido del usuario"
             >
+            @if(checkControl('last_name', 'required')){
+            <p class="error">Campo requerido</p>
+            }
+            @if(checkControl('last_name', 'minlength')){
+            <p class="error">El apellido debe de tener al menos 3 caracteres</p>
+            }
+            @if(checkControl('last_name', 'maxlength')){
+            <p class="error">El apellido debe de tener menos de 50 caracteres</p>
+            }
         </div>
 
         <div class="mb-3">
@@ -33,6 +51,12 @@
                 class="form-control"
                 placeholder="Introduzca el email del usuario"
             >
+            @if(checkControl('email', 'required')){
+            <p class="error">Campo requerido</p>
+            }
+            @if(checkControl('email', 'pattern')){
+            <p class="error">Este mail es invalido</p>
+            }
         </div>
 
         <div class="mb-3">
@@ -44,9 +68,15 @@
                 class="form-control"
                 placeholder="Introduzca la imagen del usuario"
             >
+            @if(checkControl('image', 'required')){
+            <p class="error">Campo requerido</p>
+            }
+            @if(checkControl('image', 'pattern')){
+            <p class="error">Esta imagen es invalida</p>
+            }
         </div>
 
-        <button type="submit" class="btn btn-primary me-2">
+        <button type="submit" class="btn btn-primary me-2" [disabled]="!userForm.valid">
             {{ isNew ? 'Guardar' : 'Actualizar' }}
         </button>
     </form>
