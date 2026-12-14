@@ -1,0 +1,34 @@
+<section style="max-width: 820px; margin: 2rem auto; font-family: system-ui, sans-serif;">
+    <h2>SweetAlert2 Angular Exam Practice (Expanded)</h2>
+    <p><strong>Last action status:</strong> {{ lastResult }}</p>
+
+    <h3>1. Core & Status Alerts</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+        <button type="button" (click)="showBasicAlert()">Basic Alert</button>
+        <button type="button" (click)="showStatusAlert('success')">Success</button>
+        <button type="button" (click)="showStatusAlert('error')">Error</button>
+        <button type="button" (click)="showStatusAlert('warning')">Warning</button>
+        <button type="button" (click)="showStatusAlert('info')">Info</button>
+        <button type="button" (click)="showStatusAlert('question')">Question</button>
+    </div>
+
+    <h3>2. Buttons, Promises & Async</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+        <button type="button" (click)="showConfirmDialog()">Confirm (Yes / Cancel)</button>
+        <button type="button" (click)="showThreeButtonDialog()">3 Buttons (Save / Don't Save / Cancel)</button>
+        <button type="button" (click)="showInputWithValidation()">Email Input + Validator</button>
+        <button type="button" (click)="showAsyncPreConfirm()">Async preConfirm</button>
+    </div>
+
+    <h3>3. Inputs, Hooks, Themes & Controls</h3>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        <button type="button" (click)="showSelectAlert()">Select Dropdown</button>
+        <button type="button" (click)="showRadioAlert()">Radio + Theme</button>
+        <button type="button" (click)="showCheckboxAlert()">Checkbox Consent</button>
+        <button type="button" (click)="showLifecycleCountdown()">didOpen / willClose Timer</button>
+        <button type="button" (click)="showDraggableCustomAlert()">Draggable + Custom Style</button>
+        <button type="button" (click)="showProgrammaticCloseDemo()">Swal.close() Demo</button>
+        <button type="button" (click)="showToast()">Toast (Mixin)</button>
+        <button type="button" (click)="showHtmlAndTimerAlert()">HTML + Timer</button>
+    </div>
+</section>

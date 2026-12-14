@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
 })
 export class SeriesCard {
   @Input() miSerie!: Iseries;
-  private seriesService = inject(SeriesService);
+  private serieService = inject(SeriesService);
   private router = inject(Router);
 
   seeDetails(serie: Iseries) {
@@ -19,7 +19,14 @@ export class SeriesCard {
   }
 
   deleteSerie(serie: Iseries) {
-    //this.seriesService.deleteByTitle(serie.title);
+    this.serieService.deleteSerie(serie).subscribe({
+      next: (respuesta) => {
+        console.log('Serie actualuizada correctamente ' + respuesta._id);
+      },
+      error: (err) => {
+        console.log(err.message);
+      },
+    });
     this.router.navigate(['series']);
   }
 }

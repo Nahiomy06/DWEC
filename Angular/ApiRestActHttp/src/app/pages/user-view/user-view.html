@@ -1,0 +1,29 @@
+@if (miUser(); as user) {
+<section class="container-fluid mt-5">
+    <div class="mb-4 pb-2 border-bottom d-flex justify-content-between align-items-center">
+        <span class="text-uppercase small text-muted fw-semibold">Detalle de usuario</span>
+        <span class="badge bg-light text-dark border">ID: {{ user.id || user._id }}</span>
+    </div>
+    <div class="row align-items-center">
+        <div class="col-md-6 text-center pe-md-5">
+            <img [src]="user.image" [alt]="user.first_name" class="img-fluid rounded-circle border">
+        </div>
+
+        <div class="col-md-6 border-start border-dark ps-md-5 py-3">
+            <h2 class="fw-normal mb-3">{{ user.first_name }}</h2>
+            <h2 class="fw-normal mb-4">{{ user.last_name }}</h2>
+
+            <p class="mb-3 fs-5"><strong>Nombre Usuario:</strong> {{ user.username }}</p>
+            <p class="mb-5 fs-5"><strong>Email:</strong> {{ user.email }}</p>
+
+            <div>
+                <button class="btn btn-danger btn-sm flex-fill text-nowrap px-4 py-2 mx-2" (click)="deleteUser(user)">Eliminar</button>
+                <button class="btn btn-success btn-sm flex-fill text-nowrap px-4 py-2 mx-2" [routerLink]="['/updateuser', user._id]">Actualizar</button>
+                <button class="btn btn-secondary btn-sm flex-fill text-nowrap px-4 py-2 mx-2" [routerLink]="['/home']">Volver a listado</button>
+            </div>
+        </div>
+    </div>
+</section>
+} @else {
+<p class="container mt-5">Cargando usuario…</p>
+}

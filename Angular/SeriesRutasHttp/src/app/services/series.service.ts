@@ -32,11 +32,17 @@ export class SeriesService {
   }
 
   //metodos para insertar
-  //insertSerie(serie: Iseries): void {}
+  insertSerie(serie: Iseries): Observable<Iseries> {
+    return this.httpClient.post<Iseries>(this.baseUrl + '/' + serie._id, serie);
+  }
 
   //metodo para actualizar
-  //updateSerie(serie: Iseries): void {}
+  updateSerie(serie: Iseries): Observable<Iseries> {
+    return this.httpClient.put<Iseries>(this.baseUrl, serie);
+  }
 
   //metodo para eliminar
-  //deleteSerie(serie: Iseries): void {}
+  deleteSerie(serie: Iseries): Observable<Iseries> {
+    return this.httpClient.delete<Iseries>(this.baseUrl + '/' + serie._id);
+  }
 }

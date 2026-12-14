@@ -1,8 +1,9 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, effect, inject, input, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { SeriesService } from '../../services/series.service';
 import { Iseries } from '../../interfaces/iseries.interface';
+import { rxResource } from '@angular/core/rxjs-interop';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -17,10 +18,15 @@ export class SeriesForm {
   activatedRoute = inject(ActivatedRoute);
   router = inject(Router);
 
-  isNew: boolean;
+  isNew = computed(() => !this._id());
+  _id = input<string>();
+
+  serie = rxResource({
+    params: () => this._id(),
+    stream: ({ params: _id }) => this.serieService.getSerieById(_id),
+  });
 
   constructor() {
-    this.isNew = true;
     this.serieForm = new FormGroup(
       {
         id: new FormControl(null, []),
@@ -33,17 +39,39 @@ export class SeriesForm {
       },
       [],
     );
+
+    effect(() => {
+      const s = this.serie.value();
+      if (s) {
+        this.serieForm.patchValue(s);
+        console.log;
+      }
+    });
   }
 
   getDataForm() {
     let serie = this.serieForm.value as Iseries;
-    if (this.isNew) {
+    if (this.isNew()) {
       serie.id = -1;
       //Llamar al servicio para insertar
-      //this.serieService.insertSerie(serie);
+      this.serieService.insertSerie(serie).subscribe({
+        next: (respuesta) => {
+          console.log('Serie insertada correctamente ' + respuesta._id);
+        },
+        error: (err) => {
+          console.log(err.message);
+        },
+      });
     } else {
       //llamar al servicio para actualizar
-      //this.serieService.updateSerie(serie);
+      this.serieService.updateSerie(serie).subscribe({
+        next: (respuesta) => {
+          console.log('Serie actualuizada correctamente ' + respuesta._id);
+        },
+        error: (err) => {
+          console.log(err.message);
+        },
+      });
     }
 
     this.serieForm.reset();
@@ -100,7 +128,6 @@ export class SeriesForm {
       let _id: string = params._id;
       if (_id != undefined) {
         //pedir al servicio la serie _id
-        this.isNew = false;
         let serie = signal<Iseries>({
           _id: '',
           id: -1,
