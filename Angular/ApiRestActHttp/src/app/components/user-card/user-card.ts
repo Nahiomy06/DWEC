@@ -23,19 +23,22 @@ export class UserCard {
       showCancelButton: true,
       confirmButtonColor: '#d33',
       confirmButtonText: 'Si, borrar',
-    }).then((result) => {
-      if (result.isConfirmed) {
-        Swal.fire('Deleted', 'The item has been removed.', 'success');
-        this.userService.deleteUser(miUser).subscribe({
-          next: (respuesta) => {
-            console.log('Usuario eliminado corectamente: ' + respuesta._id);
-          },
-          error: (err) => {
-            console.log(err.message);
-          },
-        });
+    })
+      .then((result) => {
+        if (result.isConfirmed) {
+          Swal.fire('Deleted', 'The item has been removed.', 'success');
+          this.userService.deleteUser(miUser).subscribe({
+            next: (respuesta) => {
+              console.log('Usuario eliminado corectamente: ' + respuesta._id);
+            },
+            error: (err) => {
+              console.log(err.message);
+            },
+          });
+        }
+      })
+      .then(() => {
         this.router.navigate(['home']);
-      }
-    });
+      });
   }
 }

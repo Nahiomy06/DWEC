@@ -1,0 +1,12 @@
+.page-pill {
+    min-width: 2.5rem;
+    border-radius: 999px;
+    transition:
+        transform 0.15s ease,
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.page-pill:active {
+    transform: scale(0.96);
+}

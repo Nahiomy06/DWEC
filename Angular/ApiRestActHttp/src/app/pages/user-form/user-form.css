@@ -1,5 +1,26 @@
+.form-card {
+    background-color: #ffffff;
+}
+
+.form-control {
+    padding: 0.6rem 0.85rem;
+    border-radius: 0.65rem;
+    transition:
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.form-control:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 0.2rem rgba(56, 189, 248, 0.2);
+}
+
 .error {
     color: tomato;
     font-size: 80%;
     margin: 0px 0px 0px 15px;
+}
+
+.submit-btn {
+    border-radius: 0.65rem;
 }

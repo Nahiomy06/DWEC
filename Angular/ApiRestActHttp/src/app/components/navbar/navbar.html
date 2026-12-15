@@ -1,8 +1,12 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" [routerLink]="['home']">UsuariosApp</a>
+<nav class="navbar navbar-expand-lg navbar-dark custom-navbar sticky-top shadow-sm py-2">
+    <div class="container-fluid px-3 px-lg-4">
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold tracking-tight" [routerLink]="['home']">
+            <span class="brand-dot rounded-circle"></span>
+            <span>UsuariosApp</span>
+        </a>
+
         <button
-            class="navbar-toggler"
+            class="navbar-toggler border-0 shadow-none"
             type="button"
             data-bs-toggle="collapse"
             data-bs-target="#mainNavbar"
@@ -12,13 +16,26 @@
         >
             <span class="navbar-toggler-icon"></span>
         </button>
+
         <div class="collapse navbar-collapse" id="mainNavbar">
-            <ul class="navbar-nav ms-auto gap-2">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-2 mt-3 mt-lg-0">
                 <li class="nav-item">
-                    <a class="nav-link" routerLink="/home">Inicio</a>
+                    <a
+                        class="nav-link rounded-pill px-3 py-1 fw-medium"
+                        routerLink="/home"
+                        routerLinkActive="active"
+                    >
+                        Inicio
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" routerLink="/newuser">Nuevo usuario</a>
+                    <a
+                        class="nav-link nav-cta rounded-pill px-3 py-1 fw-semibold"
+                        routerLink="/newuser"
+                        routerLinkActive="active"
+                    >
+                        Nuevo usuario
+                    </a>
                 </li>
             </ul>
         </div>

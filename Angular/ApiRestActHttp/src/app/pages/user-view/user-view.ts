@@ -2,6 +2,7 @@ import { Component, inject, Input, signal } from '@angular/core';
 import { IUser } from '../../interfaces/iuser';
 import { UserService } from '../../services/user-service';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import Swal from 'sweetalert2';
 
 @Component({
   imports: [RouterLink],
@@ -33,15 +34,26 @@ export class UserView {
   }
 
   deleteUser(miUser: IUser) {
-    this.userService.deleteUser(miUser).subscribe({
-      next: (respuesta) => {
-        console.log('Usuario eliminado corectamente: ' + respuesta._id);
-        alert('Usuario eliminado correctamente: ' + respuesta._id);
-      },
-      error: (err) => {
-        console.log(err.message);
-      },
+    Swal.fire({
+      title: 'Eliminar este usuario?',
+      text: 'No se puede volver a atras',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      confirmButtonText: 'Si, borrar',
+    }).then((result) => {
+      if (result.isConfirmed) {
+        Swal.fire('Deleted', 'The item has been removed.', 'success');
+        this.userService.deleteUser(miUser).subscribe({
+          next: (respuesta) => {
+            console.log('Usuario eliminado corectamente: ' + respuesta._id);
+            this.router.navigate(['home']);
+          },
+          error: (err) => {
+            console.log(err.message);
+          },
+        });
+      }
     });
-    this.router.navigate(['home']);
   }
 }

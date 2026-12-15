@@ -1,3 +1,51 @@
+<section class="container py-4">
+    <h2 class="fw-bold mb-1">Nuestros usuarios</h2>
+    <hr class="mt-2 mb-4 border-secondary-subtle">
+
+    <div>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+            @if (user.isLoading()) {
+            <div class="col-12">
+                <div class="d-flex align-items-center justify-content-center gap-3 py-5 text-secondary">
+                    <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+                    <h3 class="h5 mb-0 fw-medium">Cargando…</h3>
+                </div>
+            </div>            
+            } @else if (user.error()) {
+            <div class="col-12">
+                <div class="alert alert-danger d-flex gap-3 py-3 px-4 rounded-3" role="alert">
+                    <span class="fw-medium">No se pudieron cargar los usuarios.</span>
+                    <button type="button" class="btn btn-danger btn-sm px-3" (click)="user.reload()">Reintentar</button>
+                </div>
+            </div>
+            } @else if (user.hasValue()) {
+            @for (item of user.value().results; track item._id) {
+            <article class="col">
+                <app-user-card [miUser]="item" class="d-block h-100"></app-user-card>
+            </article>
+            }
+            }
+        </div>
+
+        <nav class="d-flex justify-content-center flex-wrap gap-2 mt-5" aria-label="Paginación de usuarios">
+            @for (p of pages(user.value()?.total_pages); track p) {
+            <button
+                type="button"
+                class="btn btn-sm px-3 py-2 fw-semibold page-pill"
+                [class.btn-dark]="page() === p"
+                [class.btn-outline-secondary]="page() !== p"
+                (click)="page.set(p)"
+            >
+                {{ p }}
+            </button>
+            }
+        </nav>
+    </div>
+
+</section>
+
+
+<!--
 <section class="container mt-1">
     <h2>Nuestros usuarios</h2>
     <hr>
@@ -36,4 +84,5 @@
         </div>
 
     </div>
-</section>
+</section> 
+-->

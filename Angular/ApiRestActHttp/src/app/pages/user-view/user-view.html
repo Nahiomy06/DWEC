@@ -1,4 +1,62 @@
 @if (miUser(); as user) {
+<section class="container py-4">
+    <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 detail-card">
+        <div class="mb-4 pb-3 border-bottom d-flex justify-content-between align-items-center gap-2 flex-wrap">
+            <span class="text-uppercase small text-secondary fw-semibold tracking-label">Detalle de usuario</span>
+            <span class="badge rounded-pill bg-light text-dark border px-3 py-2">ID: {{ user.id || user._id }}</span>
+        </div>
+        <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-md-5 text-center">
+                <div class="ratio ratio-1x1 rounded-circle overflow-hidden mx-auto detail-avatar">
+                    <img
+                        [src]="user.image"
+                        [alt]="user.first_name"
+                        class="w-100 h-100 object-fit-cover"
+                    >
+                </div>
+            </div>
+            <div class="col-md-7 ps-md-4 detail-info">
+                <h2 class="fw-bold mb-1">{{ user.first_name }} {{ user.last_name }}</h2>
+                <p class="text-secondary mb-4">@{{ user.username }}</p>
+
+                <div class="mb-4">
+                    <p class="mb-2 fs-6">
+                        <span class="text-secondary fw-medium">Nombre Usuario:</span>
+                        <span class="ms-1 fw-semibold">{{ user.username }}</span>
+                    </p>
+                    <p class="mb-0 fs-6">
+                        <span class="text-secondary fw-medium">Email:</span>
+                        <span class="ms-1 fw-semibold">{{ user.email }}</span>
+                    </p>
+                </div>
+                <div class="d-flex flex-wrap gap-2 pt-2">
+                    <button class="btn btn-danger btn-sm flex-fill text-nowrap px-4 py-2 mx-2" (click)="deleteUser(user)">Eliminar</button>
+                    <button class="btn btn-success btn-sm flex-fill text-nowrap px-4 py-2 mx-2" [routerLink]="['/updateuser', user._id]">Actualizar</button>
+                    <button class="btn btn-secondary btn-sm flex-fill text-nowrap px-4 py-2 mx-2" [routerLink]="['/home']">Volver a listado</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+} @else {
+<div class="container py-5">
+    <div class="d-flex align-items-center justify-content-center gap-3 py-5 text-secondary">
+        <div class="spinner-border spinner-border-sm text-primary" role="status"></div>
+        <p class="mb-0 fw-medium">Cargando usuario…</p>
+    </div>
+</div>}
+
+
+
+
+
+
+<!-- 
+
+@if (miUser(); as user) {
 <section class="container-fluid mt-5">
     <div class="mb-4 pb-2 border-bottom d-flex justify-content-between align-items-center">
         <span class="text-uppercase small text-muted fw-semibold">Detalle de usuario</span>
@@ -27,3 +85,5 @@
 } @else {
 <p class="container mt-5">Cargando usuario…</p>
 }
+
+-->

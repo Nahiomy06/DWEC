@@ -1,13 +1,14 @@
-<article class="card p-3 h-100">
+<article class="card user-card p-3 h-100 border-0 shadow-sm rounded-4 d-flex flex-column justify-content-between">
     <div>
-        <div class="ratio ratio-1x1 rounded-circle overflow-hidden">
-            <img src="{{ miUser.image }}" [alt]="miUser.first_name" class="object-fit-cover mb-2">
+        <div class="ratio ratio-1x1 rounded-circle overflow-hidden mx-auto mb-3 avatar-ring">
+            <img [src]="miUser.image" [alt]="miUser.first_name" class="w-100 h-100 object-fit-cover">
         </div>
-        <h3 class="fs-6 fw-semibold mb-3 mt-1">{{ miUser.first_name }} {{ miUser.last_name }}</h3>
+        <h3 class="fs-6 fw-semibold text-center mb-3 mt-1 text-truncate"> {{ miUser.first_name }} {{ miUser.last_name }} </h3> 
     </div>
+
     <div class="d-flex gap-1">
-        <button class="btn btn-danger btn-sm flex-fill text-nowrap px-1" [routerLink]="['/usuarioview', miUser._id]">Ver mas</button>
-        <button class="btn btn-danger btn-sm flex-fill text-nowrap px-1" [routerLink]="['/updateuser', miUser._id]">Actualizar</button>
-        <button class="btn btn-danger btn-sm flex-fill text-nowrap px-1" (click)="deleteUser(miUser)">Borrar</button>
+        <button class="btn btn-outline-secondary btn-sm flex-fill text-nowrap px-1 fw-medium" [routerLink]="['/usuarioview', miUser._id]">Ver mas</button>
+        <button class="btn btn-outline-secondary btn-sm flex-fill text-nowrap px-1 fw-medium" [routerLink]="['/updateuser', miUser._id]">Actualizar</button>
+        <button class="btn btn-outline-secondary btn-sm flex-fill text-nowrap px-1 fw-medium" (click)="deleteUser(miUser)">Borrar</button>
     </div>
 </article>

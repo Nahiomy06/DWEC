@@ -1,3 +1,110 @@
+
+<section class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 form-card">
+                @if (isNew()) {
+                <h1 class="h3 fw-bold mb-1">Insertar nuevo usuario</h1>
+                <p class="text-secondary small mb-0">Completa los datos para registrar un usuario.</p>
+                } @else {
+                <h1 class="h3 fw-bold mb-1">Editar usuario</h1>
+                <p class="text-secondary small mb-0">Modifica los datos del usuario seleccionado.</p>
+                }
+
+                <hr class="my-4 border-secondary-subtle">
+                <form [formGroup]="userForm" (ngSubmit)="getDataForm()">
+                    <div class="mb-3">
+                        <label for="first_name" class="form-label fw-medium">Nombre del usuario:</label>
+                        <input
+                            id="first_name"
+                            type="text"
+                            formControlName="first_name"
+                            class="form-control"
+                            placeholder="Introduzca el nombre del usuario"
+                        >
+                        @if(checkControl('first_name', 'required')){
+                        <p class="error">Campo requerido</p>
+                        }
+                        @if(checkControl('first_name', 'minlength')){
+                        <p class="error">El nombre debe de tener al menos 3 caracteres</p>
+                        }
+                        @if(checkControl('first_name', 'maxlength')){
+                        <p class="error ">El nombre debe de tener menos de 50 caracteres</p>
+                        }
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="last_name" class="form-label fw-medium">Apellido del usuario:</label>
+                        <input
+                            id="last_name"
+                            type="text"
+                            formControlName="last_name"
+                            class="form-control"
+                            placeholder="Introduzca el apellido del usuario"
+                        >
+                        @if(checkControl('last_name', 'required')){
+                        <p class="error">Campo requerido</p>
+                        }
+                        @if(checkControl('last_name', 'minlength')){
+                        <p class="error">El apellido debe de tener al menos 3 caracteres</p>
+                        }
+                        @if(checkControl('last_name', 'maxlength')){
+                        <p class="error">El apellido debe de tener menos de 50 caracteres</p>
+                        }
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-medium">Email del usuario:</label>
+                        <input
+                            id="email"
+                            type="text"
+                            formControlName="email"
+                            class="form-control"
+                            placeholder="Introduzca el email del usuario"
+                        >
+                        @if(checkControl('email', 'required')){
+                        <p class="error">Campo requerido</p>
+                        }
+                        @if(checkControl('email', 'pattern')){
+                        <p class="error">Este mail es invalido</p>
+                        }
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="image" class="form-label fw-medium">Imagen del usuario:</label>
+                        <input
+                            id="image"
+                            type="text"
+                            formControlName="image"
+                            class="form-control"
+                            placeholder="Introduzca la imagen del usuario"
+                        >
+                        @if(checkControl('image', 'required')){
+                        <p class="error">Campo requerido</p>
+                        }
+            
+                    </div>
+
+                    @if (isNew()) {
+                    <button type="submit" class="btn btn-primary me-2" [disabled]="!userForm.valid">Guardar</button>
+                    } @else {
+                    <button type="submit" class="btn btn-primary me-2" [disabled]="!userForm.valid">Actualizar</button>
+                    }
+                </form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <!-- 
 <section class="container my-4">
     @if(isNew()){
     <h1>Insertar nuevo usuario</h1>
@@ -88,3 +195,5 @@
     </form>
     
 </section>
+
+-->

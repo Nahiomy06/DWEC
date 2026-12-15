@@ -5,6 +5,7 @@ import { UserService } from '../../services/user-service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { UserCard } from '../../components/user-card/user-card';
+import Swal from 'sweetalert2';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -63,17 +64,29 @@ export class UserForm {
       this.userService.insertUser(user).subscribe({
         next: (respuesta) => {
           console.log('Usuario creado corectamente: ' + respuesta.id);
+
+          Swal.fire({
+            title: 'Usuario añadido',
+            text: 'El usuario se ha creado correctamente.',
+            icon: 'success',
+            confirmButtonText: 'Aceptar',
+          });
         },
         error: (err) => {
           console.log(err.message);
         },
       });
-
-      alert('Usuario añadido');
     } else {
       this.userService.updateUser(user).subscribe({
         next: (respuesta) => {
           console.log('Usuario actualizado corectamente: ' + respuesta.id);
+
+          Swal.fire({
+            title: 'Usuario actualizado',
+            text: 'Los cambios se han guardado correctamente.',
+            icon: 'success',
+            confirmButtonText: 'Aceptar',
+          });
         },
         error: (err) => {
           console.log(err.message);

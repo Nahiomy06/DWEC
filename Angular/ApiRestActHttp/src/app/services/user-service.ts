@@ -9,11 +9,8 @@ export class UserService {
   private httpClient = inject(HttpClient);
 
   private url: string = 'https://peticiones.online/api/users';
-  private id: number;
 
-  constructor() {
-    this.id = 23;
-  }
+  constructor() {}
 
   getAllUsers(page: number) {
     return this.httpClient.get<IUserResponse>(`${this.url}?page=${page}`);

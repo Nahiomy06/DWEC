@@ -1,6 +1,17 @@
-<section class="container text-center my-5 py-5">
-    <h1 class="display-1 fw-bold text-danger">404</h1>
-    <h2 class="fs-3 mb-3">Página no encontrada</h2>
-    <p class="text-secondary mb-4">La ruta que buscas no existe o ha sido movida.</p>
-    <a routerLink="/home" class="btn btn-dark">Volver al inicio</a>
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 text-center not-found-card">
+                <span class="not-found-badge rounded-circle mx-auto mb-3 d-inline-flex align-items-center justify-content-center">
+                    <span class="not-found-dot rounded-circle"></span>
+                </span>
+                <h1 class="display-1 fw-bold mb-1 not-found-code">404</h1>
+                <h2 class="fs-4 fw-semibold mb-2">Página no encontrada</h2>
+                <p class="text-secondary mb-4">La ruta que buscas no existe o ha sido movida.</p>
+                <div>
+                    <a [routerLink]="['/home']" class="btn btn-dark px-4 py-2 fw-semibold home-btn">Volver al inicio</a>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>

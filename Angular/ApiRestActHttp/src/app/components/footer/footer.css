@@ -1,0 +1,15 @@
+.custom-footer {
+    background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #38bdf8;
+    opacity: 0.85;
+}
+
+.footer-meta {
+    color: rgba(255, 255, 255, 0.6);
+}
