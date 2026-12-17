@@ -1,0 +1,10 @@
+CREATE DATABASE IF NOT EXISTS Users
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
+CREATE USER IF NOT EXISTS 'usersad'@'localhost' IDENTIFIED BY '1234';
+CREATE USER IF NOT EXISTS 'usersad'@'%' IDENTIFIED BY '1234';
+
+GRANT ALL PRIVILEGES ON Users.* TO 'usersad'@'localhost';
+GRANT ALL PRIVILEGES ON Users.* TO 'usersad'@'%';
+FLUSH PRIVILEGES;
